@@ -1,18 +1,68 @@
 # Kaggriculture
 
-> A production Kaggle agent for a two-player, 720-turn farming-economy simulation.
+> Competition codebase, research archive, and final agent (**v89**) for Kaggle's **Kaggriculture** AI simulation challenge.
 
-**Current release: v89** · **Submission entrypoint: [`main.py`](main.py)** · **License: Apache-2.0**
+[![Competition: Kaggriculture](https://img.shields.io/badge/Kaggle-Kaggriculture-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/kaggriculture)
+**Final release: v89** · **Submission entrypoint: [`main.py`](main.py)** · **License: Apache-2.0**
 
-Kaggriculture is a single-file competition agent backed by a replay-driven research workflow. The agent reads the live game state each turn, executes a schedule/economy policy, and adds narrowly-scoped safeguards where live evidence shows a real failure mode. The repository contains the current submission artifact, the release builders, a repeatable benchmark harness, and the forensic notes behind the most consequential decisions.
+---
 
-## What is in this release
+## What is Kaggriculture?
 
-v89 keeps the valuable part of v88: **full step normalization**. The Kaggle server can omit `observation["step"]` for seat 1, so v89 derives it exactly as `day * 24 + hour` before any policy layer runs. This prevents step-gated logic from silently being disabled on that seat.
+[**Kaggriculture**](https://www.kaggle.com/competitions/kaggriculture) was a featured Kaggle simulation competition (**July 30, 2026 – October 14, 2026**, \$50,000 prize pool, 10,000+ teams; concluded and still open on Kaggle for late submissions and replay exploration).
 
-It intentionally removes v88's automatic pasture ramp and restores the earlier expansion-space rule. Live replay analysis showed the ramp consuming otherwise scheduled worker actions while failing to eliminate stranded-animal outcomes; the tighter space gate also prevented expansion on deficit boards. The v89 builder documents the measurements and tests the change directly.
+It is a **two-player, turn-based farming-economy game** spanning **30 in-game days × 24 hours (720 turns total)**:
 
-## Quick start
+- **Starting state:** Each player begins with **\$3,000** in bank capital and a partitioned farm grid.
+- **Core loop:** Every turn, autonomous agents manage workers (hiring and daily wages), land expansion, crops (planting, watering, weeding, harvesting), livestock (pastures, feed, care, cows/sheep/geese), and a 100-unit storage shed.
+- **Shared dynamic market:** Both players buy and sell into the same live market. Heavy supply triggers price gluts (such as milk or wool crashes), creating direct economic interaction, front-running, and counter-play.
+- **Win condition:** The agent with the **highest banked cash at turn 720** wins—unsold inventory remaining at the end of day 30 is worth \$0.
+
+---
+
+## Competition Progress (v48 → v89)
+
+This repository preserves the full arc of our work across the competition—not just the final `v89` submission, but the iterative engineering, architectural pivots, live replay forensics, and ablations that got us there (all preserved in [`Archive/`](Archive/), [`scripts/`](scripts/), and [`docs/`](docs/)).
+
+### Evolution by Phase
+
+| Phase | Versions | Strategy & Key Work | Outcome & Lessons |
+| --- | --- | --- | --- |
+| **1. Hybrid Math & Schedule Anchors** | `v48`–`v56` | Dual 720-step anchors (`v48`–`v49`) evolved into ROI-derived hybrid math (`v50`–`v53`): Lugovoy field schedule + exact price integrals, demand-drain forecasting, continuous clone detection, debt tracking, and dynamic cash reservation. `v54`–`v56` upgraded to an 11-cow Stanislav economic core with synchronous step protocols and endgame liquidation. | Established exact market-math execution and seat-safe state tracking; proved deterministic endgame liquidation. |
+| **2. Multi-Route Meta & Stanislav Titan** | `v57`–`v69` | Built a multi-route meta agent (`v57`–`v62`) with elasticity liquidation, seat-1 front-running, terminal hand flushes, and low-EV fertilizer suppression. Streamlined into the single-file Stanislav Titan (`v63`–`v68b`) with shed-cap triage and sheep substitution. | `v63` peaked around **1625 Elo**; `v64`–`v69` hit a structural plateau (~1168–1397 Elo) against sheep-heavy opponents on milk-crash boards. |
+| **3. Clean-Sheet Reactive Exploration** | `v70` (`NEWARCH`) | Zero-schedule reactive agent (`Archive/build/main_v70proto.py`, documented in [`docs/NEWARCH.md`](docs/NEWARCH.md)) driven purely by live prices, shop mix, and combined-herd supply caps, paired with a board-classifying telemetry harness (`scripts/bench_newarch.py`). | Exposed the exact mechanics of shed-pinning, self-crashing market dumps, and milk-crash boards (`NORMAL`/`SOFT`/`MILK_CRASH`/`TRIPLE_CRASH`). |
+| **4. Shop-Routed Portfolio Frontier** | `v72`–`v80` | Adopted a shop-routed schedule/portfolio baseline (`v72`–`v73`, 24–0 local panel with exact mirror ties), then hardened it from live loss forensics: opening cash-flow (`v74`), day-1 hires (`v75`), crash-feed survival (`v76`), wool-pressure handling (`v77`), price-adaptive portfolio & staged front-running (`v78`), market execution (`v79`), and herd adaptivity (`v80`). | Eliminated early-game cash/feed collapses and built a repeatable forensic loop from downloaded Kaggle replays. |
+| **5. Frontier Base & Reactive Wrappers** | `v81`–`v86` | Adopted the Sept-22 frontier baseline (`v81`, provenance in [`build/frontier_provenance.txt`](build/frontier_provenance.txt)) and layered targeted wrappers: reactive herd-matching (`v82`), feed-rescue heartbeat + wheat floor (`v83`), late-tomato gate fix (`v84`), financed quantity-matching expansion (`v85`), and terminal fertilizer liquidation (`v86`). | Closed persistent herd/composition deficits and recovered late-game cash while keeping the proven schedule core intact. |
+| **6. Seat-1 Step Forensics & Final Release** | `v87`–`v89` | Live replay forensics ([`docs/V87_FORENSICS.md`](docs/V87_FORENSICS.md)) uncovered that the Kaggle server omitted `observation["step"]` for seat 1, silently disabling step-gated logic on half of all games. `v87` added a `day * 24 + hour` shim; `v88` normalized `step` at the true entrypoint and tested a pasture ramp; `v89` kept full normalization and reverted the ramp. | Live `v88` data (97 games, 50W–46L, −\$3.3k/game in final 30 games; pre-ship ramp ablation −\$55k) showed the ramp burned 27–30 worker actions/game. **`v89`** kept the verified seat-1 fix and removed the regression. |
+
+For deeper technical notes on specific phases, see:
+- [`docs/VERSION_HISTORY.md`](docs/VERSION_HISTORY.md) — release decision log and evidence separation (local vs. live)
+- [`docs/NEWARCH.md`](docs/NEWARCH.md) — clean-sheet reactive architecture design and iteration log
+- [`docs/V87_FORENSICS.md`](docs/V87_FORENSICS.md) — replay-level diagnosis of the seat-1 step and capacity failures
+
+---
+
+## Final Release (`v89`)
+
+[`main.py`](main.py) is the final single-file Kaggle submission artifact. It exports `agent`, `kaggle_submission_agent`, and `_kaggle_submission_entrypoint` pointing to the `v89` callable:
+
+1. **Full seat-1 step normalization:** derives `observation["step"] = day * 24 + hour` whenever the server omits or invalidates `step` (preserving valid server-supplied values).
+2. **Verified delta discipline:** disables the regressive `v88` automatic pasture ramp (`_V89_PASTURE_ON = False`) and restores the `v87` loose expansion-space gate so deficit-board expansion stays active.
+
+---
+
+## Validation Philosophy
+
+Local score alone was never treated as proof. Throughout the competition, candidate versions were evaluated with:
+
+- **Seat-debiased panels:** both seats played for every pairing to expose seat-0 vs. seat-1 asymmetry.
+- **Replay forensics:** step-by-step diffing of live Kaggle losses to locate the first economic divergence (`scripts/inspect_*`, `scripts/trace_*`, `scripts/dissect_*`).
+- **Targeted synthetic checks:** regression tests targeting the exact bug or edge case being changed.
+- **Honest reversions:** live-only regressions (such as `v88`'s pasture ramp) were reverted and documented rather than masked.
+
+---
+
+## Quick Start
 
 ```bash
 python -m pip install -r requirements.txt
@@ -20,49 +70,28 @@ python -m py_compile main.py
 python scripts/build_v89.py
 ```
 
-`main.py` is the Kaggle submission source. It exports the three compatible entrypoints `agent`, `kaggle_submission_agent`, and `_kaggle_submission_entrypoint`, all pointing to the same v89 callable.
+`scripts/build_v89.py` regenerates `build/main_v89.py` from the frozen `v88` parent artifact and runs static and synthetic verification checks.
 
-The builder regenerates `build/main_v89.py` from the exact v88 artifact and runs focused static and synthetic checks. Full head-to-head and panel runs are kept separate because they require the local competition engine and opponent fixtures.
+---
 
-## Repository map
+## Repository Map
 
 ```text
-main.py                   Current v89 submission artifact
-scripts/                  Build, submit, benchmark, replay-forensic, and diagnostic scripts
-build/                    Current build outputs, prototypes, and frontier provenance/notebook
+main.py                   Final v89 Kaggle submission artifact
+scripts/                  ~190 build, submit, benchmark, replay-forensic, and diagnostic scripts
+Archive/                  Full historical progression (v48–v87 agents, builders, scripts, benchmarks)
 docs/VERSION_HISTORY.md   Release-by-release progress and evidence
-docs/V87_FORENSICS.md     Replay evidence behind the v87/v88/v89 work
-docs/NEWARCH.md           Clean-sheet reactive architecture (v70+) exploration notes
-Archive/                  Full historical progression (v50–v87 agents, builders, scripts, benchmarks)
+docs/V87_FORENSICS.md     Replay forensics behind the v87/v88/v89 work
+docs/NEWARCH.md           Clean-sheet reactive architecture (v70+) design notes
+build/                    Current build outputs, prototypes, and frontier provenance/notebook
 shoprouter/               Shop-router exploration notebook and action extractor
 rivals/                   Benchmark opponents, schedules, A/B variants, and Elo monitor
 ```
 
 Only bulky generated archives (`*.tar.gz`, `*.zip`), raw replay dumps (`replays/`, `rivals/replays*/`, `rivals/episodes/`), datasets, credentials, and local virtual environments are ignored.
 
-## Validation philosophy
+---
 
-Local score alone is not treated as proof. Each release is evaluated with:
+## Attribution and License
 
-- Both seats for each pairing, then a seat-debiased comparison.
-- Replay forensics to locate the first divergence and economic cause.
-- Targeted synthetic checks for the exact bug or behavior being changed.
-- Deterministic packaging and callable-entrypoint checks.
-
-Local benchmark outputs describe the tested fixtures; they are not a claim of current Kaggle leaderboard rank. See the version history for the distinction between local results and live observations.
-
-## Release progress
-
-| Release | Focus | Outcome |
-| --- | --- | --- |
-| v72 | Portfolio/schedule frontier | Established a strong schedule-based baseline and exact local mirror behavior. |
-| v85–v86 | Expansion and terminal economics | Added quantity-matching expansion and terminal fertilizer handling. |
-| v87 | Seat-1 step bug | Detected that the server withheld `step` for seat 1; added an initial compatibility shim. |
-| v88 | Full normalization + pasture ramp | Normalized `step` at the true entrypoint; live results rejected the added ramp. |
-| **v89** | Keep the fix, remove the regression | Retains normalization while disabling the ramp and restoring the loose expansion gate. |
-
-For the detailed timeline, methodology, measurements, and release rationale, read [`docs/VERSION_HISTORY.md`](docs/VERSION_HISTORY.md).
-
-## Attribution and license
-
-The agent is an Apache-2.0 derivative that preserves the relevant upstream attribution notices inline in [`main.py`](main.py). See [`LICENSE.txt`](LICENSE.txt) for the full license text. This repository is published so the current artifact and the reasoning around it can be audited; please preserve the notices when redistributing derivatives.
+The agent is an Apache-2.0 derivative that preserves the relevant upstream attribution notices inline in [`main.py`](main.py) and [`build/frontier_provenance.txt`](build/frontier_provenance.txt). See [`LICENSE.txt`](LICENSE.txt) for the full license text.
