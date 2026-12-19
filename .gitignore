@@ -3,8 +3,9 @@ __pycache__/
 *.py[cod]
 .venv/
 .kilo/
+kaggriculture/
 
-# Kaggle credentials, generated packages, and large local datasets
+# Kaggle credentials, generated packages, and large local datasets/replays
 .kaggle/
 kaggriculture-data/
 replays/
@@ -17,32 +18,7 @@ receipt.json
 *.tar.gz
 *.zip
 
-# Historical experiments are retained locally; the version history documents
-# the release decisions without publishing the bulky working archive.
-Archive/
-
-# Generated build products and scratch files
+# Generated scratch files and logs
 build/__pycache__/
-build/main_v*.py
-build/submission_*.tar.gz
-build/test_*.tar.gz
 build/test_*.txt
 *.log
-
-# Local-only exploratory sources and diagnostics. Public release scripts are
-# explicitly retained below; the rest remain available in the working tree.
-build/_*.py
-build/frontier_*
-docs/NEWARCH.md
-master_v4_simulation_audit.png
-rivals/_*.py
-rivals/schedules/
-shoprouter/
-shoprouter_main.py
-scripts/*.py
-!scripts/bench_panel.py
-!scripts/bench_v87.py
-!scripts/build_v87.py
-!scripts/build_v88.py
-!scripts/build_v89.py
-!scripts/submit_v89.py

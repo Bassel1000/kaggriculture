@@ -28,17 +28,17 @@ The builder regenerates `build/main_v89.py` from the exact v88 artifact and runs
 
 ```text
 main.py                   Current v89 submission artifact
-scripts/build_v89.py      Reproducible v89 delta builder and focused checks
-scripts/submit_v89.py     Optional Kaggle submission helper
-scripts/bench_panel.py    Shared two-seat match runner
-scripts/bench_v87.py      Previous release benchmark harness
-build/main_v88.py         Frozen parent artifact for the v89 builder
+scripts/                  Build, submit, benchmark, replay-forensic, and diagnostic scripts
+build/                    Current build outputs, prototypes, and frontier provenance/notebook
 docs/VERSION_HISTORY.md   Release-by-release progress and evidence
 docs/V87_FORENSICS.md     Replay evidence behind the v87/v88/v89 work
-rivals/                   Small, versioned benchmark opponents and fixtures
+docs/NEWARCH.md           Clean-sheet reactive architecture (v70+) exploration notes
+Archive/                  Full historical progression (v50–v87 agents, builders, scripts, benchmarks)
+shoprouter/               Shop-router exploration notebook and action extractor
+rivals/                   Benchmark opponents, schedules, A/B variants, and Elo monitor
 ```
 
-Large replay collections, datasets, generated submission archives, local virtual environments, and the private experiment archive are deliberately ignored. They are useful for research but are neither required to inspect the release nor suitable for a public source repository.
+Only bulky generated archives (`*.tar.gz`, `*.zip`), raw replay dumps (`replays/`, `rivals/replays*/`, `rivals/episodes/`), datasets, credentials, and local virtual environments are ignored.
 
 ## Validation philosophy
 

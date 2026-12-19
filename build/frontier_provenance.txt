@@ -1,0 +1,4 @@
+v81 source: prvsiyan/kaggriculture-frontier-the-soil-remembers-rain
+Pulled: 2026-09-24 via Kaggle API kernels_pull.
+Upstream credits (from notebook cell 18): yhay81 Shop Router 0909 (13 plans), haideptry public source, aurax7 Reactive Router v2, tetsutani Market Smart Farming, Evgen Dvorkin notebook.
+Delta vs upstream: appended 2-line _kaggle_submission_entrypoint alias only.

@@ -1,0 +1,164 @@
+[
+ {
+  "variant": "v86",
+  "seed": 0,
+  "swap": false,
+  "money": 179965.0,
+  "herd": 17,
+  "pasture": 18,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v86",
+  "seed": 0,
+  "swap": true,
+  "money": 187232.0,
+  "herd": 17,
+  "pasture": 18,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v86",
+  "seed": 1,
+  "swap": false,
+  "money": 169463.0,
+  "herd": 23,
+  "pasture": 23,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v86",
+  "seed": 1,
+  "swap": true,
+  "money": 169463.0,
+  "herd": 23,
+  "pasture": 23,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v86",
+  "seed": 2,
+  "swap": false,
+  "money": 164836.0,
+  "herd": 17,
+  "pasture": 16,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v86",
+  "seed": 2,
+  "swap": true,
+  "money": 164836.0,
+  "herd": 17,
+  "pasture": 16,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_fix",
+  "seed": 0,
+  "swap": false,
+  "money": 179965.0,
+  "herd": 17,
+  "pasture": 18,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_fix",
+  "seed": 0,
+  "swap": true,
+  "money": 187232.0,
+  "herd": 17,
+  "pasture": 18,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_fix",
+  "seed": 1,
+  "swap": false,
+  "money": 169463.0,
+  "herd": 23,
+  "pasture": 23,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_fix",
+  "seed": 1,
+  "swap": true,
+  "money": 169463.0,
+  "herd": 23,
+  "pasture": 23,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_fix",
+  "seed": 2,
+  "swap": false,
+  "money": 164836.0,
+  "herd": 17,
+  "pasture": 16,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_fix",
+  "seed": 2,
+  "swap": true,
+  "money": 164836.0,
+  "herd": 17,
+  "pasture": 16,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_all",
+  "seed": 0,
+  "swap": false,
+  "money": 179965.0,
+  "herd": 17,
+  "pasture": 18,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_all",
+  "seed": 0,
+  "swap": true,
+  "money": 187232.0,
+  "herd": 17,
+  "pasture": 18,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_all",
+  "seed": 1,
+  "swap": false,
+  "money": 169463.0,
+  "herd": 23,
+  "pasture": 23,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_all",
+  "seed": 1,
+  "swap": true,
+  "money": 169463.0,
+  "herd": 23,
+  "pasture": 23,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_all",
+  "seed": 2,
+  "swap": false,
+  "money": 164836.0,
+  "herd": 17,
+  "pasture": 16,
+  "stranded_usd": 0
+ },
+ {
+  "variant": "v87_all",
+  "seed": 2,
+  "swap": true,
+  "money": 164836.0,
+  "herd": 17,
+  "pasture": 16,
+  "stranded_usd": 0
+ }
+]
