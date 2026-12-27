@@ -1,13 +1,61 @@
-# Kaggriculture
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/banner-light.svg" />
+  <img alt="KAGGRICULTURE — Neo-Pharaonic Cyber-Cartouche" src="./.github/assets/banner-dark.svg" width="100%" />
+</picture>
+
+<br />
+
+![Python](https://img.shields.io/badge/Python-ML%20Pipeline-0d1017?style=for-the-badge&labelColor=d4a843&logoColor=0d1017&logo=python)
+![Data Science](https://img.shields.io/badge/Data%20Science-Tabular%20%26%20Geo-0d1017?style=for-the-badge&labelColor=d4a843&logoColor=0d1017&logo=scikitlearn)
+[![Kaggle](https://img.shields.io/badge/Kaggle-Competition-0d1017?style=for-the-badge&labelColor=d4a843&logoColor=0d1017&logo=kaggle)](https://www.kaggle.com/basselashraf)
+[![Portfolio](https://img.shields.io/badge/Portfolio-bassel1000.github.io-0d1017?style=for-the-badge&labelColor=d4a843&logoColor=0d1017&logo=google-chrome)](https://bassel1000.github.io/)
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/plaque-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/plaque-light.svg" />
+  <img alt="Agricultural machine learning and data science toolkit built for competitive modeling, feature engineering, and geospatial analytics." src="./.github/assets/plaque-dark.svg" width="100%" />
+</picture>
+
+<p>
+  <a href="#overview"><b>I · Overview</b></a> ·
+  <a href="#what-is-kaggriculture"><b>II · What</b></a> ·
+  <a href="#competition-progress-v48"><b>III · Competition</b></a> ·
+  <a href="#final-release-v89"><b>IV · Final</b></a> ·
+  <a href="#validation-philosophy"><b>V · Validation</b></a> ·
+  <a href="#quick-start"><b>VI · Quick Start</b></a> ·
+  <a href="#repository-map"><b>VII · Repository Map</b></a> ·
+  <a href="#attribution-and-license"><b>VIII · Attribution</b></a>
+</p>
+
+</div>
+
+<br />
+
+<a id="overview"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-overview-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-overview-light.svg" />
+  <img alt="I · Overview" src="./.github/assets/sec-overview-dark.svg" width="100%" />
+</picture>
 
 > Competition codebase, research archive, and final agent (**v89**) for Kaggle's **Kaggriculture** AI simulation challenge.
 
 [![Competition: Kaggriculture](https://img.shields.io/badge/Kaggle-Kaggriculture-20BEFF?logo=kaggle&logoColor=white)](https://www.kaggle.com/competitions/kaggriculture)
 **Final release: v89** · **Submission entrypoint: [`main.py`](main.py)** · **License: Apache-2.0**
 
----
+<br />
 
-## What is Kaggriculture?
+<a id="what-is-kaggriculture"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-what-is-kaggriculture-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-what-is-kaggriculture-light.svg" />
+  <img alt="II · What is Kaggriculture?" src="./.github/assets/sec-what-is-kaggriculture-dark.svg" width="100%" />
+</picture>
 
 [**Kaggriculture**](https://www.kaggle.com/competitions/kaggriculture) was a featured Kaggle simulation competition (**July 30, 2026 – October 14, 2026**, \$50,000 prize pool, 10,000+ teams; concluded and still open on Kaggle for late submissions and replay exploration).
 
@@ -18,9 +66,14 @@ It is a **two-player, turn-based farming-economy game** spanning **30 in-game da
 - **Shared dynamic market:** Both players buy and sell into the same live market. Heavy supply triggers price gluts (such as milk or wool crashes), creating direct economic interaction, front-running, and counter-play.
 - **Win condition:** The agent with the **highest banked cash at turn 720** wins—unsold inventory remaining at the end of day 30 is worth \$0.
 
----
+<br />
 
-## Competition Progress (v48 → v89)
+<a id="competition-progress-v48"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-competition-progress-v48-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-competition-progress-v48-light.svg" />
+  <img alt="III · Competition Progress (v48 v89)" src="./.github/assets/sec-competition-progress-v48-dark.svg" width="100%" />
+</picture>
 
 This repository preserves the full arc of our work across the competition—not just the final `v89` submission, but the iterative engineering, architectural pivots, live replay forensics, and ablations that got us there (all preserved in [`Archive/`](Archive/), [`scripts/`](scripts/), and [`docs/`](docs/)).
 
@@ -40,18 +93,28 @@ For deeper technical notes on specific phases, see:
 - [`docs/NEWARCH.md`](docs/NEWARCH.md) — clean-sheet reactive architecture design and iteration log
 - [`docs/V87_FORENSICS.md`](docs/V87_FORENSICS.md) — replay-level diagnosis of the seat-1 step and capacity failures
 
----
+<br />
 
-## Final Release (`v89`)
+<a id="final-release-v89"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-final-release-v89-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-final-release-v89-light.svg" />
+  <img alt="IV · Final Release (v89)" src="./.github/assets/sec-final-release-v89-dark.svg" width="100%" />
+</picture>
 
 [`main.py`](main.py) is the final single-file Kaggle submission artifact. It exports `agent`, `kaggle_submission_agent`, and `_kaggle_submission_entrypoint` pointing to the `v89` callable:
 
 1. **Full seat-1 step normalization:** derives `observation["step"] = day * 24 + hour` whenever the server omits or invalidates `step` (preserving valid server-supplied values).
 2. **Verified delta discipline:** disables the regressive `v88` automatic pasture ramp (`_V89_PASTURE_ON = False`) and restores the `v87` loose expansion-space gate so deficit-board expansion stays active.
 
----
+<br />
 
-## Validation Philosophy
+<a id="validation-philosophy"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-validation-philosophy-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-validation-philosophy-light.svg" />
+  <img alt="V · Validation Philosophy" src="./.github/assets/sec-validation-philosophy-dark.svg" width="100%" />
+</picture>
 
 Local score alone was never treated as proof. Throughout the competition, candidate versions were evaluated with:
 
@@ -60,9 +123,14 @@ Local score alone was never treated as proof. Throughout the competition, candid
 - **Targeted synthetic checks:** regression tests targeting the exact bug or edge case being changed.
 - **Honest reversions:** live-only regressions (such as `v88`'s pasture ramp) were reverted and documented rather than masked.
 
----
+<br />
 
-## Quick Start
+<a id="quick-start"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-quick-start-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-quick-start-light.svg" />
+  <img alt="VI · Quick Start" src="./.github/assets/sec-quick-start-dark.svg" width="100%" />
+</picture>
 
 ```bash
 python -m pip install -r requirements.txt
@@ -72,9 +140,14 @@ python scripts/build_v89.py
 
 `scripts/build_v89.py` regenerates `build/main_v89.py` from the frozen `v88` parent artifact and runs static and synthetic verification checks.
 
----
+<br />
 
-## Repository Map
+<a id="repository-map"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-repository-map-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-repository-map-light.svg" />
+  <img alt="VII · Repository Map" src="./.github/assets/sec-repository-map-dark.svg" width="100%" />
+</picture>
 
 ```text
 main.py                   Final v89 Kaggle submission artifact
@@ -90,8 +163,27 @@ rivals/                   Benchmark opponents, schedules, A/B variants, and Elo 
 
 Only bulky generated archives (`*.tar.gz`, `*.zip`), raw replay dumps (`replays/`, `rivals/replays*/`, `rivals/episodes/`), datasets, credentials, and local virtual environments are ignored.
 
----
+<br />
 
-## Attribution and License
+<a id="attribution-and-license"></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/sec-attribution-and-license-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/sec-attribution-and-license-light.svg" />
+  <img alt="VIII · Attribution and License" src="./.github/assets/sec-attribution-and-license-dark.svg" width="100%" />
+</picture>
 
 The agent is an Apache-2.0 derivative that preserves the relevant upstream attribution notices inline in [`main.py`](main.py) and [`build/frontier_provenance.txt`](build/frontier_provenance.txt). See [`LICENSE.txt`](LICENSE.txt) for the full license text.
+
+<br />
+
+<div align="center">
+
+<a href="https://bassel1000.github.io/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/footer-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./.github/assets/footer-light.svg" />
+    <img alt="Crafted in Egypt · bassel1000.github.io" src="./.github/assets/footer-dark.svg" width="100%" />
+  </picture>
+</a>
+
+</div>
